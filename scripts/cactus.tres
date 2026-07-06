@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatistiquesMonstre" format=3 uid="uid://bhoqhrwgl6cuh"]
+
+[ext_resource type="Script" uid="uid://cpv0bbwfexnl0" path="res://scripts/StatistiquesMonstre.gd" id="1_vb0fm"]
+
+[resource]
+script = ExtResource("1_vb0fm")
+nom = "Cactus"
+pv_max = 30
+attaque = 10
+defense = 5
+metadata/_custom_type_script = "uid://cpv0bbwfexnl0"

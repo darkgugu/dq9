@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b0s6l2uhtpol4"
+path="res://.godot/imported/wheel.obj-a1b0b618f3be3d81a86881f3784eefec.mesh"
+
+[deps]
+
+files=["res://.godot/imported/wheel.obj-a1b0b618f3be3d81a86881f3784eefec.mesh"]
+
+source_file="res://assets/models/environments/world/kenney_fantasy-town-kit_2.0/Models/OBJ format/wheel.obj"
+dest_files=["res://.godot/imported/wheel.obj-a1b0b618f3be3d81a86881f3784eefec.mesh", "res://.godot/imported/wheel.obj-a1b0b618f3be3d81a86881f3784eefec.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://btju4qoefl6vr"
+path="res://.godot/imported/road-curb-end.obj-ec471caf48f2b7625fc157882fdbfe73.mesh"
+
+[deps]
+
+files=["res://.godot/imported/road-curb-end.obj-ec471caf48f2b7625fc157882fdbfe73.mesh"]
+
+source_file="res://assets/models/environments/world/kenney_fantasy-town-kit_2.0/Models/OBJ format/road-curb-end.obj"
+dest_files=["res://.godot/imported/road-curb-end.obj-ec471caf48f2b7625fc157882fdbfe73.mesh", "res://.godot/imported/road-curb-end.obj-ec471caf48f2b7625fc157882fdbfe73.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

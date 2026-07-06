@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="StatistiquesMonstre" format=3 uid="uid://mwb885jnv8jj"]
+
+[ext_resource type="Script" uid="uid://cpv0bbwfexnl0" path="res://scripts/StatistiquesMonstre.gd" id="1_2tdyb"]
+
+[resource]
+script = ExtResource("1_2tdyb")
+nom = "Chien"
+pv_max = 50
+attaque = 20
+metadata/_custom_type_script = "uid://cpv0bbwfexnl0"

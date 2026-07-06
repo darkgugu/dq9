@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b8fh11idx05jg"
+path="res://.godot/imported/stairs-stone-round.obj-6da8c054873c17ad3cf7aecbd1602f36.mesh"
+
+[deps]
+
+files=["res://.godot/imported/stairs-stone-round.obj-6da8c054873c17ad3cf7aecbd1602f36.mesh"]
+
+source_file="res://assets/models/environments/world/kenney_fantasy-town-kit_2.0/Models/OBJ format/stairs-stone-round.obj"
+dest_files=["res://.godot/imported/stairs-stone-round.obj-6da8c054873c17ad3cf7aecbd1602f36.mesh", "res://.godot/imported/stairs-stone-round.obj-6da8c054873c17ad3cf7aecbd1602f36.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://cboo7eyxq2g5b"]
+
+[ext_resource type="Script" uid="uid://4xoni06qcmjn" path="res://scripts/combat.gd" id="1_raif2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ga4lu"]
+bg_color = Color(0.29227668, 0.7037974, 0.27374783, 1)
+
+[node name="combat" type="Node3D" unique_id=87131493]
+script = ExtResource("1_raif2")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1270372993]
+transform = Transform3D(1, 0, 0, 0, 0.8171666, 0.57640153, 0, -0.57640153, 0.8171666, 0, 1.8029494, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1884147527]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=218224581]
+anchors_preset = -1
+anchor_left = 0.007
+anchor_top = 0.65400004
+anchor_right = 0.9850001
+anchor_bottom = 0.98800004
+offset_left = -7.064
+offset_top = -6.7920227
+offset_right = 9.279907
+offset_bottom = -0.22399902
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel" unique_id=1105637898]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.27800003
+anchor_top = -0.22000001
+anchor_right = 0.72700006
+anchor_bottom = -0.031000001
+offset_left = -6.7540283
+offset_top = 0.060001373
+offset_right = 5.916931
+offset_bottom = -0.08699989
+theme_override_font_sizes/font_size = 30
+
+[node name="Attaquer" type="Button" parent="CanvasLayer/Panel" unique_id=597438893]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.020000001
+anchor_top = 0.094000004
+anchor_right = 0.223
+anchor_bottom = 0.93700004
+offset_left = -7.8600025
+offset_top = -6.962002
+offset_right = 3.1109924
+offset_bottom = 0.04899597
+theme_override_font_sizes/font_size = 30
+text = "Attaquer"
+
+[node name="Aptitudes" type="Button" parent="CanvasLayer/Panel" unique_id=372945626]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.25100002
+anchor_top = 0.13900001
+anchor_right = 0.42000002
+anchor_bottom = 0.92800003
+offset_left = -1.8930054
+offset_top = -9.997004
+offset_right = -0.060028076
+offset_bottom = 2.0559998
+theme_override_font_sizes/font_size = 30
+text = "Aptitudes"
+
+[node name="Objets" type="Button" parent="CanvasLayer/Panel" unique_id=22592089]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.799
+anchor_top = 0.10300001
+anchor_right = 0.99300003
+anchor_bottom = 0.96400005
+offset_left = -0.25701904
+offset_top = -8.969002
+offset_right = -0.99902344
+offset_bottom = 1.0279846
+theme_override_font_sizes/font_size = 30
+text = "Objets"
+
+[node name="Fuir" type="Button" parent="CanvasLayer/Panel" unique_id=787552328]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.45400003
+anchor_top = 0.354
+anchor_right = 0.559
+anchor_bottom = 0.637
+offset_left = -6.922058
+offset_top = -10.942001
+offset_right = 1.0629883
+offset_bottom = -0.05101013
+theme_override_font_sizes/font_size = 30
+text = "Fuir"
+
+[node name="Sorts" type="Button" parent="CanvasLayer/Panel" unique_id=1657334382]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.59400004
+anchor_top = 0.094000004
+anchor_right = 0.77000004
+anchor_bottom = 0.96400005
+offset_left = -6.9420776
+offset_top = -6.962002
+offset_right = -0.11004639
+offset_bottom = 0.02798462
+theme_override_font_sizes/font_size = 30
+text = "Sorts"
+
+[node name="BarrePVJoueur" type="ProgressBar" parent="CanvasLayer" unique_id=1111334968]
+anchors_preset = -1
+anchor_left = 0.001
+anchor_right = 0.38200003
+anchor_bottom = 0.074
+offset_left = -1.1520001
+offset_right = -0.06402588
+offset_bottom = 8.048
+theme_override_styles/background = SubResource("StyleBoxFlat_ga4lu")
+show_percentage = false

@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://dh4gd658nh1u2"]
+
+[ext_resource type="Script" uid="uid://chahk5ymswhjy" path="res://scripts/player.gd" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://b6awd74se0m75" path="res://scripts/entering_combat.gd" id="1_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://b4i1002k0nibo" path="res://assets/models/player/humanoid+character+3d+model.fbx" id="2_fj7yv"]
+[ext_resource type="Animation" uid="uid://dm46t3rgpy5ha" path="res://assets/animation/run.res" id="3_tlwt5"]
+[ext_resource type="Animation" uid="uid://crpv11vq40nfm" path="res://assets/animation/standing.res" id="4_aqk2v"]
+[ext_resource type="Script" uid="uid://bmc2t5u4fp0tt" path="res://scripts/area_3d.gd" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://ds8bttvwd18rb" path="res://assets/models/environments/stylized_cactus.glb" id="5_dwbse"]
+[ext_resource type="PackedScene" uid="uid://ctdht5qgao4tr" path="res://assets/models/environments/world/kenney_fantasy-town-kit_2.0/Models/FBX format/wall-doorway-round.fbx" id="9_ioo17"]
+[ext_resource type="PackedScene" uid="uid://d28kswlef2s1v" path="res://assets/models/environments/world/kenney_fantasy-town-kit_2.0/Models/FBX format/tree-crooked.fbx" id="11_ic0uy"]
+
+[sub_resource type="Environment" id="Environment_0rfx6"]
+ambient_light_source = 2
+ambient_light_color = Color(0.9759776, 0.9310887, 0.97773534, 1)
+ambient_light_energy = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wcoc2"]
+albedo_color = Color(0.49354547, 0.49354553, 0.49354553, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0rfx6"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fj7yv"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aqk2v"]
+_data = {
+&"run": ExtResource("3_tlwt5"),
+&"standing": ExtResource("4_aqk2v")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0rfx6"]
+radius = 0.20361328
+height = 1.0336914
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wcoc2"]
+size = Vector3(1.6640625, 1.6003418, 0.8262367)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_327fq"]
+size = Vector3(1.7525101, 1.2485352, 1.0041475)
+
+[sub_resource type="GDScript" id="GDScript_f3sb7"]
+script/source = "extends Node3D
+
+@export var target: Node3D
+@export var rotation_speed := 1.5
+
+func _process(delta):
+	if target:
+		global_position = target.global_position
+
+	# rotation manuelle (A / E ou Q / D selon ton choix)
+	if Input.is_action_pressed(\"camera_left\"):
+		rotate_y(rotation_speed * delta)
+
+	if Input.is_action_pressed(\"camera_right\"):
+		rotate_y(-rotation_speed * delta)
+"
+
+[node name="world" type="Node3D" unique_id=223015586]
+script = ExtResource("1_pkg7o")
+
+[node name="DirectionalLight3D" type="Node3D" parent="." unique_id=1042998064]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="DirectionalLight3D" unique_id=251675867]
+transform = Transform3D(1, 0, 0, 0, 0.5929625, 0.80523014, 0, -0.80523014, 0.5929625, 12.815754, 16.195044, 0)
+light_energy = 1.2
+light_indirect_energy = 16.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1002339124]
+environment = SubResource("Environment_0rfx6")
+
+[node name="sol" type="MeshInstance3D" parent="." unique_id=2046526145]
+transform = Transform3D(100, 0, 0, 0, 0.1, 0, 0, 0, 100, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_wcoc2")
+mesh = SubResource("BoxMesh_0rfx6")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="sol" unique_id=295496379]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sol/StaticBody3D" unique_id=1062166694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61118543, 0)
+shape = SubResource("ConcavePolygonShape3D_fj7yv")
+
+[node name="player" type="CharacterBody3D" parent="." unique_id=1505885415 node_paths=PackedStringArray("camera")]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.777, 0.49401116, 3.182)
+script = ExtResource("1_f3sb7")
+camera = NodePath("../CameraRig")
+
+[node name="character" parent="player" unique_id=2109203477 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="player/character" index="0" unique_id=1912590937]
+bones/2/rotation = Quaternion(8.9098084e-24, -1.7737664e-31, -1.9433175e-08, 1)
+bones/3/position = Vector3(8.6736174e-19, 0.071325205, -8.271806e-25)
+bones/3/rotation = Quaternion(6.162976e-33, 2.6993079e-33, -1.3877788e-17, 1)
+bones/8/position = Vector3(-7.806256e-18, 0.066014744, 2.7755576e-17)
+bones/9/position = Vector3(1.2490009e-16, 0.12346184, -2.7755576e-17)
+bones/10/position = Vector3(-1.3877788e-17, 0.12214134, -2.7755576e-17)
+bones/10/rotation = Quaternion(0, -2.7755576e-17, -3.469447e-18, 1)
+bones/12/position = Vector3(1.951564e-18, 0.06601475, -8.326673e-17)
+bones/13/position = Vector3(-2.7755576e-17, 0.12345529, -2.7755576e-17)
+bones/14/position = Vector3(-1.3877788e-17, 0.121947035, 0)
+bones/14/rotation = Quaternion(2.7755576e-17, -2.7755576e-17, 1.7347235e-17, 1)
+bones/16/position = Vector3(1.7347235e-18, 0.19293007, 0)
+bones/17/position = Vector3(-1.3877788e-17, 0.16940083, -2.7755576e-17)
+bones/18/position = Vector3(1.3877788e-17, 0.112885304, 0)
+bones/21/position = Vector3(-1.7347235e-18, 0.19304208, -1.3877788e-17)
+bones/22/position = Vector3(-1.3877788e-17, 0.17163266, 0)
+bones/23/position = Vector3(-2.0816682e-17, 0.11045702, -1.110223e-16)
+
+[node name="AnimationPlayer" parent="player/character" index="1" unique_id=972546924]
+libraries/ = SubResource("AnimationLibrary_aqk2v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player" unique_id=483500783]
+
+[node name="StatistiquesLabel" type="Label" parent="player/CanvasLayer" unique_id=1328938118]
+offset_right = 125.0
+offset_bottom = 69.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 35
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=2023506634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0089178085, -0.015766144, -0.039313316)
+shape = SubResource("CapsuleShape3D_0rfx6")
+
+[node name="cactus" type="StaticBody3D" parent="." unique_id=1906113165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86359286, 0.153)
+
+[node name="Sketchfab_Scene" parent="cactus" unique_id=585309037 instance=ExtResource("5_dwbse")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cactus" unique_id=2113738778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03429681, 0.026489258, 0.12983131)
+shape = SubResource("BoxShape3D_wcoc2")
+
+[node name="Area3D" type="Area3D" parent="cactus" unique_id=956459359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.21933055)
+script = ExtResource("5_036b0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cactus/Area3D" unique_id=642720076]
+transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 0.015076101, -0.12799561, 0.32502687)
+shape = SubResource("BoxShape3D_327fq")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1392633143 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5762787e-07, 0, 0)
+script = SubResource("GDScript_f3sb7")
+target = NodePath("../player")
+rotation_speed = 0.0
+
+[node name="camera" type="Camera3D" parent="CameraRig" unique_id=1075688748]
+transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 3, 2)
+current = true
+
+[node name="tree-crooked" parent="." unique_id=1177259884 instance=ExtResource("11_ic0uy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.0145379305, 4)
+
+[node name="wall-doorway-round" parent="." unique_id=1782777069 instance=ExtResource("9_ioo17")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.95964706, 0.04726392, 4.4139223)
+
+[editable path="player/character"]

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://cboo7eyxq2g5b"]
+
+[ext_resource type="Script" uid="uid://4xoni06qcmjn" path="res://scripts/combat.gd" id="1_raif2"]
+[ext_resource type="Script" uid="uid://mqd5tgwv2lr0" path="res://MenuCombat.gd" id="2_s0t75"]
+[ext_resource type="Resource" uid="uid://mwb885jnv8jj" path="res://scripts/chiens.tres" id="2_v7dqf"]
+[ext_resource type="PackedScene" uid="uid://b83femle2yt4h" path="res://Char_carte.tscn" id="4_ga4lu"]
+[ext_resource type="Script" uid="uid://di1es2djbjy12" path="res://grid_container.gd" id="4_v7dqf"]
+[ext_resource type="Script" uid="uid://d0sweatw0vbmv" path="res://HUD.gd" id="5_u30h6"]
+[ext_resource type="Script" uid="uid://cvtbqvjd7335i" path="res://rich_text_label.gd" id="6_fvoc2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilamk"]
+bg_color = Color(0.110342495, 0.107441895, 0.099590234, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="combat" type="Node3D" unique_id=87131493 node_paths=PackedStringArray("mon_hud")]
+script = ExtResource("1_raif2")
+monstre_data = ExtResource("2_v7dqf")
+mon_hud = NodePath("CanvasLayer/GridContainer")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1270372993]
+transform = Transform3D(1, 0, 0, 0, 0.8171666, 0.57640153, 0, -0.57640153, 0.8171666, 0, 1.8029494, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1884147527]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=49064646]
+unique_name_in_owner = true
+anchors_preset = -1
+offset_left = 272.0
+offset_top = 488.0
+offset_right = 1136.0
+offset_bottom = 608.0
+theme_override_font_sizes/font_size = 30
+
+[node name="MenuCombat" type="PanelContainer" parent="CanvasLayer" unique_id=1551700496]
+anchors_preset = -1
+anchor_top = 0.65400004
+anchor_right = 0.17400001
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 24.207977
+offset_right = 50.551987
+offset_bottom = 10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ilamk")
+script = ExtResource("2_s0t75")
+
+[node name="Actions" type="VBoxContainer" parent="CanvasLayer/MenuCombat" unique_id=669102475]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(40, 0)
+alignment = 1
+
+[node name="Attaquer" type="Label" parent="CanvasLayer/MenuCombat/Actions" unique_id=1126575776]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "ATTAQUER"
+
+[node name="Aptitudes" type="Label" parent="CanvasLayer/MenuCombat/Actions" unique_id=1150499872]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "APTITUDES"
+
+[node name="Sorts" type="Label" parent="CanvasLayer/MenuCombat/Actions" unique_id=1472620466]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SORTS"
+
+[node name="Objets" type="Label" parent="CanvasLayer/MenuCombat/Actions" unique_id=1994962979]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "OBJETS"
+
+[node name="Fuir" type="Label" parent="CanvasLayer/MenuCombat/Actions" unique_id=434088735]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "FUIR"
+
+[node name="curseur" type="Label" parent="CanvasLayer/MenuCombat" unique_id=661608275]
+layout_mode = 2
+text = "▶"
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=1312014197]
+offset_left = 256.0
+offset_top = 448.0
+offset_right = 1152.0
+offset_bottom = 658.0
+columns = 4
+script = ExtResource("4_v7dqf")
+
+[node name="Char_carte" parent="CanvasLayer/GridContainer" unique_id=1484343819 instance=ExtResource("4_ga4lu")]
+layout_mode = 2
+
+[node name="VBoxContainer" parent="CanvasLayer/GridContainer/Char_carte" index="0" unique_id=611162305]
+script = ExtResource("5_u30h6")
+
+[node name="Niveau" parent="CanvasLayer/GridContainer/Char_carte/VBoxContainer" index="2" unique_id=546168362]
+text = "Niveau : 4"
+
+[node name="PM" parent="CanvasLayer/GridContainer/Char_carte/VBoxContainer/VBoxContainer/HBoxContainer2/Panel" parent_id_path=PackedInt32Array(1484343819, 854820311) index="0" unique_id=1678912745]
+max_value = 0.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer" unique_id=2023865635]
+offset_left = 16.0
+offset_top = 392.0
+offset_right = 248.0
+offset_bottom = 440.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ScrollContainer" unique_id=622342455]
+custom_minimum_size = Vector2(200, 45)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/bold_font_size = 8
+theme_override_font_sizes/bold_italics_font_size = 8
+theme_override_font_sizes/italics_font_size = 8
+theme_override_font_sizes/mono_font_size = 8
+fit_content = true
+scroll_following = true
+script = ExtResource("6_fvoc2")
+
+[editable path="CanvasLayer/GridContainer/Char_carte"]
